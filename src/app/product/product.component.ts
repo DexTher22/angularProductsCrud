@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ProductService } from '../shared/product.service';
 
 @Component({
   imports: [],
@@ -6,4 +7,22 @@ import { Component } from '@angular/core';
   styleUrl: './product.component.css',
   templateUrl: './product.component.html',
 })
-export class ProductComponent {}
+export class ProductComponent {
+  productService = inject(ProductService)
+
+  ngOnInit() {
+    this.getProducts()
+  }
+  getProducts() {
+    this.productService.findAll().subscribe({
+      next: (res: any) => {
+        console.log(res)
+      },
+      error: (err) => {
+        console.error(err)
+      },
+    })
+  }
+  createProducts() {
+  }
+}
