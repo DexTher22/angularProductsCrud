@@ -1,6 +1,8 @@
 <h2>Termékek</h2>
 
-<div class="d-flex flex-wrap justify-content-center">
+<button class="btn btn-primary" (click)="startAddProduct()">Hozzáadás</button>
+
+<!-- <div class="d-flex flex-wrap justify-content-center">
     @for(product of productList() ; track product.id) {
         <div class="card m-2 customcard" style="width: 10rem;">
         <div class="card-body">
@@ -10,25 +12,69 @@
         </div>
     </div>
     }
-</div>
+</div> -->
+
+
+
+<table class="table table-striped">
+    <thead>
+        <th>Id</th>
+        <th>Név</th>
+        <th>Leírás</th>
+        <th>Ár</th>
+        <th>Egység</th>
+    </thead>
+    <tbody>
+        @for(product of productList(); track product.id) {
+            <tr>
+                <td>{{product.id}}</td>
+                <td>{{product.name}}</td>
+                <td>{{product.description}}</td>
+                <td>{{product.price}}</td>
+                <td>{{product.unit}}</td>
+            </tr>
+        }
+    </tbody>
+</table>
 
 @if(isModalShown) {
     <div class="modal custommodal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Modal title</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <h5 class="modal-title">Hozzáadás</h5>
+                <button (click)="closeModal()" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form >
-                    <label for=""></label>
-                    <input type="text">
+                <form [formGroup]="productForm" (ngSubmit)="save()" id="productForm">
+                    @if(!isAddMode) {
+                        <div>
+                            <label for="id" class="form-label">id</label>
+                            <input id="id" type="text" class="form-control" formControlName="id">
+                        </div>
+
+                    }
+                    <div>
+                        <label for="name" class="form-label">Név</label>
+                        <input id="name" type="text" class="form-control" formControlName="name">
+                    </div>
+                    <div>
+                        <label for="description" class="form-label">Leírás</label>
+                        <input id="description" type="text" class="form-control" formControlName="description">
+                    </div>
+                    <div>
+                        <label for="price" class="form-label">Ár</label>
+                        <input id="price" type="text" class="form-control" formControlName="price">
+                    </div>
+                    <div>
+                        <label for="unit" class="form-label">Egység</label>
+                        <input id="unit" type="text" class="form-control" formControlName="unit">
+                    </div>
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Save changes</button>
+                <button (click)="closeModal()" type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bezárás</button>
+                <button (click)="save()" type="submit" class="btn btn-primary" form="productForm">Mentés</button>
             </div>
             </div>
         </div>
